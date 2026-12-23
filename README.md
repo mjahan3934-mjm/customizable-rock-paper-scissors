@@ -9,7 +9,7 @@ Built with HTML5, CSS3, Bootstrap 5, Vanilla JavaScript, Node.js, Express.js, an
 ## 1. Project Architecture
 
 ```
-E:\discoard\
+customizable-rock-paper-scissors\
 ├── package.json              # Dependencies (express) and npm scripts
 ├── server.js                 # Express API, HMAC commitments, server-side state
 ├── README.md                 # This guide
