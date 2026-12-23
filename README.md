@@ -155,48 +155,7 @@ The test suite checks default RPS, 5- and 7-move games, balanced rules, reorderi
 
 ---
 
-## 7. Uploading to GitHub
-
-1. Create a free account at [github.com](https://github.com) and click **New repository**.
-2. Name it e.g. `customizable-rps`, leave it **Public**, and do **not** add a README/license yet (we already have one).
-3. In PowerShell inside `E:\discoard`, initialize and push:
-
-```powershell
-git init
-git add .
-git commit -m "Initial commit: Customizable RPS with dynamic rules and HMAC verification"
-git branch -M main
-git remote add origin https://github.com/<YOUR_USERNAME>/customizable-rps.git
-git push -u origin main
-```
-
-4. Add a `.gitignore` so `node_modules` is never uploaded:
-
-```text
-node_modules/
-.env
-npm-debug.log*
-```
-
-Then run `git add .gitignore`, `git commit -m "Add gitignore"`, and `git push`.
-
----
-
-## 8. Deploying Online (Free Options)
-
-**Render (recommended for beginners):**
-1. Push your project to GitHub (with `.gitignore` excluding `node_modules`).
-2. Go to [render.com](https://render.com) → **New + → Web Service** → connect your repository.
-3. Settings: Runtime `Node`, Build Command `npm install`, Start Command `npm start`, Instance Type `Free`.
-4. Click **Create Web Service**. Render gives you a public `https://...onrender.com` URL. HTTPS is automatic, so browser Web Crypto verification works out of the box.
-
-**Railway:** [railway.app](https://railway.app) → New Project → Deploy from GitHub repo → it detects `npm start` automatically.
-
-**Important:** `PORT` is read from `process.env.PORT` with fallback `3000`, which is what Render/Railway/Fly expect. Because state is in memory, each server instance has its own move list — that's fine for a single-instance free deployment and requires no database.
-
----
-
-## 9. Notes on Security & Limitations
+## 7. Notes on Security & Limitations
 
 - Secrets and pending computer moves exist **only in server memory** until reveal, and each round is deleted after it is played (or after 15 minutes).
 - The HMAC key is the per-round secret itself, which makes the commitment **publicly verifiable** after reveal — that is intentional for a fairness game. Do not reuse this exact pattern for authentication tokens.
